@@ -160,13 +160,17 @@ console.log(`
 
 Next steps:
   1. Restart Claude Code
-  2. Type: /buddy
-  3. Enjoy your new buddy!
+  2. Type: /buddy  (companion re-hatches)
+  3. Re-apply personality:
+     bun buddy-localize.js
+  4. Restart Claude Code again
 
-To restore:
+⚠️ Every buddy change resets personality to English.
+   Run buddy-localize.js after each change.
+
+To restore binary:
   bun buddy-patch.js --restore
 
-⚠️ Claude auto-update will replace the binary.
-   Re-run after updates, or install auto-detection:
-   bun buddy-persist.js --install
+Auto-detect updates:
+  bun buddy-persist.js --install
 ========================================`)

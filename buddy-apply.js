@@ -157,9 +157,14 @@ Next steps:
   1. Close this Claude Code session
   2. Open a NEW terminal (for env var to take effect)
   3. Run: claude
-  4. Type: /buddy
-  5. Your new buddy should be:
-     ${EMOJI[preview.species]} ${preview.species} ${RARITY_STARS[preview.rarity]}${preview.shiny ? ' ✨SHINY' : ''}
+  4. Type: /buddy  (companion re-hatches)
+     Expected: ${EMOJI[preview.species]} ${preview.species} ${RARITY_STARS[preview.rarity]}${preview.shiny ? ' ✨SHINY' : ''}
+  5. Re-apply personality:
+     bun buddy-localize.js
+  6. Restart Claude Code again
+
+⚠️ Every buddy change resets personality to English.
+   Run buddy-localize.js after each change.
 
 To restore:
   bun buddy-apply.js --restore

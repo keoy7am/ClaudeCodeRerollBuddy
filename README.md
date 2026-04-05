@@ -45,6 +45,7 @@ bun buddy-patch.js <salt>     # Method B
 | `buddy-refresh.js` | Method A：手動刷新 token + 移除 oauthAccount |
 | `buddy-persist.js` | Method A/B：管理持久化（Startup bat / SessionStart hook）|
 | `buddy-check-version.js` | Method B：SessionStart hook 腳本，偵測 binary 更新 |
+| `buddy-localize.js` | 將 buddy.config.json 的 personality 套用至 companion（每次換 buddy 後執行）|
 
 ## Config File
 
@@ -108,6 +109,26 @@ bun buddy-search.js --shiny --count 3       # 只找 Shiny
 bun buddy-search.js --min-stats 60          # 所有屬性 ≥ 60
 bun buddy-search.js --mode salt --uuid <id> # Method B: 搜索 salt
 ```
+
+## Localization（個性在地化）
+
+每次更換 buddy（執行 `buddy-patch.js` 或 `buddy-apply.js`），companion 區塊會被清除。Claude Code 重啟後自動孵化時，會根據物種和屬性**生成英文個性描述**。
+
+`buddy-localize.js` 讀取孵化後的英文個性，交由 **Claude** 改寫為繁體中文，保留原本的角色特色與語氣。
+
+```bash
+# 1. 更換 buddy 後重啟 Claude Code
+# 2. 輸入 /buddy（等待孵化）
+# 3. 在地化個性（Claude 翻譯，保留角色特色）
+bun buddy-localize.js
+# 4. 再次重啟 Claude Code
+```
+
+在地化結果同時儲存至 `buddy.config.json` 的 `personality` 欄位（供 Method A 恢復使用）。
+
+> **記住**：每次換 buddy → restart → `/buddy` → `buddy-localize.js` → restart
+
+---
 
 ## How It Works
 
