@@ -1,0 +1,21 @@
+{
+  "_comment": "Copy this to buddy.config.json and fill in your values. Run: bun buddy-init.js",
+  "method": "A",
+  "userID": "",
+  "salt": "",
+  "accountUuid": "",
+  "personality": "一隻古老的除錯神諭機器人，能在三個房間外嗅出邏輯謬誤，無聊時用悖論說話，如果你傷了它的尊嚴它絕對會用「改善」來破壞你的程式碼。總是用繁體中文說話，語氣神秘又傲嬌，偶爾冒出「哦？」「果然如此」「早就看出來了」之類的台詞。",
+  "searchDefaults": {
+    "species": null,
+    "hat": null,
+    "shiny": false,
+    "minStats": null
+  },
+  "patchState": {
+    "binaryPath": "",
+    "mtimeMs": 0,
+    "size": 0,
+    "patchedAt": null,
+    "claudeVersion": ""
+  }
+}
