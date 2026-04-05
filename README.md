@@ -45,7 +45,7 @@ bun buddy-patch.js <salt>     # Method B
 | `buddy-refresh.js` | Method A：手動刷新 token + 移除 oauthAccount |
 | `buddy-persist.js` | Method A/B：管理持久化（Startup bat / SessionStart hook）|
 | `buddy-check-version.js` | Method B：SessionStart hook 腳本，偵測 binary 更新 |
-| `buddy-localize.js` | 將 buddy.config.json 的 personality 套用至 companion（每次換 buddy 後執行）|
+| `buddy-localize.js` | 使用 Claude 將孵化後的英文個性在地化為繁體中文（每次換 buddy 後執行）|
 
 ## Config File
 

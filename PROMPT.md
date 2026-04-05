@@ -14,8 +14,8 @@
 請依序執行：
 1. `bun buddy-verify.js` — 確認算法正確性，顯示目前 buddy
 2. `bun buddy-init.js` — 互動式設定精靈（選方法、選寵物、設定個性）
-3. 若選擇 Method A，確認 scheduled task 已設定：`bun buddy-persist.js --status`
-4. 告訴我接下來的手動步驟
+3. 確認持久化已設定：`bun buddy-persist.js --install` 再 `--status`
+4. 告訴我接下來的手動步驟（包含重啟 Claude Code 後執行 buddy-localize.js 在地化個性）
 ```
 
 ---
@@ -32,23 +32,25 @@
 2. `bun buddy-search.js --count 15` — 搜索候選
 3. 讓我挑選後，套用對應方法：
    - Method A: `bun buddy-apply.js <userID>`
-   - Method B: `bun buddy-patch.js <salt>`
+   - Method B: `bun buddy-patch.js <salt>`（需在 Claude Code 外執行）
 4. 更新 buddy.config.json 中的設定
+5. 重啟 Claude Code → 輸入 /buddy（等待孵化）→ `bun buddy-localize.js` → 再次重啟
 ```
 
 ---
 
-## Personality Localization (設定繁中個性)
+## Personality Localization (個性在地化)
+
+每次更換 buddy 並重啟 Claude Code 後，companion 會以英文個性孵化。執行以下指令讓 Claude 自動翻譯：
 
 ```
-幫我將 Claude Code buddy 的個性設定為繁體中文。
-
-修改 ~/.claude.json 的 companion.personality 欄位。
-同時更新 A:\fast-git\999.AIDev\ClaudeCodeRerollBuddy\buddy.config.json 的 personality 欄位，
-確保 buddy-refresh.js 日後也能還原這個設定。
-
-我希望個性是：[在此描述你想要的個性，例如：一隻傲嬌的貓型機器人，總是用繁體中文說話，覺得所有 bug 都是人類的錯]
+在 A:\fast-git\999.AIDev\ClaudeCodeRerollBuddy 執行：
+bun buddy-localize.js
+（讀取孵化後的英文個性，透過 Claude CLI 改寫為繁體中文，保留角色特色）
+執行後再次重啟 Claude Code。
 ```
+
+若想手動調整已在地化的個性，直接編輯 `buddy.config.json` 的 `personality` 欄位後重新執行 `buddy-localize.js`（此時 Claude 會以 config 中的版本為基礎再潤飾）。
 
 ---
 
@@ -98,11 +100,20 @@ bun buddy-persist.js --install
 設定 Windows 登入時自動執行的排程任務。
 ```
 
-### Method B — Claude 更新後重新 Patch
+### Method B — Persistence（SessionStart Hook）
 ```
 在 A:\fast-git\999.AIDev\ClaudeCodeRerollBuddy 執行：
+bun buddy-persist.js --install
+安裝 SessionStart hook + /buddy-repatch skill。
+每次 Claude Code 啟動時自動偵測 binary 是否更新，若 salt 被重置則顯示警告。
+```
+
+### Method B — Claude 更新後重新 Patch
+```
+在 A:\fast-git\999.AIDev\ClaudeCodeRerollBuddy 執行（需在 Claude Code 外部）：
 bun buddy-patch.js
 （會自動從 buddy.config.json 讀取已儲存的 salt）
+或在 Claude Code 內輸入 /buddy-repatch（若已安裝 SessionStart hook）
 ```
 
 ---
@@ -166,7 +177,7 @@ bun buddy-patch.js --restore
 | epic ★★★★ | 4% | 35 | — | — | — |
 | **legendary ★★★★★** | **1%** | **50** | **100** | **40-54** | **50-89** |
 
-Legendary 理論總素質：280–411
+Legendary 理論總素質：290–421（峰值永遠 100，坑值 40–54，其餘各 50–89）
 
 ### 屬性（5種）
 
